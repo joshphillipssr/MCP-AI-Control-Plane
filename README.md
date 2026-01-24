@@ -72,7 +72,7 @@ They do **not** grant execution authority.
 ### Important Distinction
 
 | Concern | Mechanism |
-|------|------|
+| ------- | ---------- |
 | What the AI can *see* | Spaces |
 | What the AI can *do* | MCP |
 
@@ -92,7 +92,7 @@ They do **not** grant execution authority.
 
 At a high level, the system looks like this:
 
-```
+``` text
 AI Agent
  ├─ GitHub MCP Server (read / reason)
  ├─ Infra MCP Server (observe / propose)
