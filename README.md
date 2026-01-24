@@ -1,1 +1,1 @@
-# MCP-AI-Control-Plane
+# MCP AI Control Plane
