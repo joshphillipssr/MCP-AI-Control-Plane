@@ -29,7 +29,7 @@ AI must behave like a **junior operator with guardrails**, not a god-mode root u
 
 Current automation model:
 
-```
+``` text
 GitHub Actions
   → Webhook (systemd)
       → update_site.sh
@@ -154,7 +154,7 @@ They are:
 
 ## Proposed Host Layout (Conceptual)
 
-```
+``` text
 /opt/
   mcp/
     github/
@@ -243,7 +243,7 @@ Future phases:
 
 This section defines how this canvas will be decomposed into a public GitHub repository. Each file below maps **directly** to sections above. Content should be moved, not reinvented.
 
-```
+``` text
 mcp-ai-control-plane/
 ├── README.md
 │   └─ High-level purpose, scope, and philosophy
@@ -321,4 +321,3 @@ When moving content from this canvas into the repo:
 All future repos, scripts, and automation **must align with this plan**.
 
 If reality diverges, **this document must be updated first**.
-
