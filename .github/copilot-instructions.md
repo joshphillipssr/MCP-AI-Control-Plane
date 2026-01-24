@@ -16,10 +16,10 @@ AI must request actions through explicit MCP tools, not execute directly. This r
 
 ### Architecture Documents (Primary Reference)
 
-- [architecture/overview.md](../architecture/overview.md): Why MCP, core concepts, integration model
-- [architecture/mcp-server-types.md](../architecture/mcp-server-types.md): Planned MCP server capabilities (GitHub, Infrastructure, Platform)
-- [architecture/approval-flows.md](../architecture/approval-flows.md): Safety model, phased rollout plan
-- [architecture/spaces-vs-mcp.md](../architecture/spaces-vs-mcp.md): Context scoping (Spaces) vs execution authority (MCP)
+- [architecture/overview.md](../architecture/overview.md): Why MCP, core concepts, integration model (in progress)
+- [architecture/mcp-server-types.md](../architecture/mcp-server-types.md): Planned MCP server capabilities (GitHub, Infrastructure, Platform) (in progress)
+- [architecture/approval-flows.md](../architecture/approval-flows.md): Safety model, phased rollout plan (in progress)
+- [architecture/spaces-vs-mcp.md](../architecture/spaces-vs-mcp.md): Context scoping (Spaces) vs execution authority (MCP) (in progress)
 
 ### Context Documents (Guiding Principles)
 
