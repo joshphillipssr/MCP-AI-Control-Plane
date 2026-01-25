@@ -9,6 +9,7 @@ This is a **design authority repository** that defines the MCP-based AI control 
 ## Core Workflow Pattern
 
 All changes follow this sequence:
+
 1. Update [planning_canvas.md](../../planning_canvas.md) first
 2. Migrate changes to specific markdown files in `architecture/`, `context/`, or `infra-integration/`
 3. Never edit the detailed docs before updating the canvas
@@ -19,7 +20,7 @@ All changes follow this sequence:
 
 ### Document Hierarchy
 
-```
+```text
 planning_canvas.md          # Design authority (update first)
 ├── context/               # Guiding principles
 │   ├── vision.md          # High-level goal: AI as junior operator
@@ -43,6 +44,7 @@ planning_canvas.md          # Design authority (update first)
 ### Cross-Repository Context
 
 This repo defines specs. Related repositories:
+
 - **Traefik-Deployment**: Reverse proxy and network setup
 - **GitHub-MCP-Deployment**: Concrete GitHub MCP deployment (Docker, Traefik labels)
 - **VitePress-Template**: Site deployment patterns
@@ -53,11 +55,13 @@ This repo defines specs. Related repositories:
 ### Remote vs Self-Hosted MCP
 
 **Remote MCP** (GitHub Copilot's endpoint at `api.githubcopilot.com/mcp/`):
+
 - Preferred when available (unlocks richer toolsets)
 - Uses OAuth2/PAT + HTTP/SSE transport
 - Does NOT sit behind Traefik—accessed directly
 
 **Self-Hosted MCP** (future: infrastructure, platform integrations):
+
 - Deployed under `/opt/mcp/` on VPS
 - MUST sit behind Traefik for auth and routing
 - Uses stdio transport (needs HTTP/SSE bridge) or native HTTP/SSE
@@ -72,6 +76,7 @@ Both are required. Conflating them violates the security model.
 ### MCP Servers vs Sites
 
 MCP servers are **control-plane services**, not customer-facing sites:
+
 - Live under `/opt/mcp/`, not `/opt/sites/` (self-hosted only)
 - Behind Traefik authentication (self-hosted only)
 - Independently auditable
@@ -90,13 +95,14 @@ MCP servers are **control-plane services**, not customer-facing sites:
 ## Safety Model (Non-Negotiable)
 
 | Principle       | Enforcement           |
-|-----------------|----------------------|
-| Least privilege | Tool-level access    |
-| No shell access | MCP abstraction only |
-| Human approval  | Explicit action gates|
-| Auditability    | Structured tool calls|
+|-----------------|-----------------------|
+| Least privilege | Tool-level access     |
+| No shell access | MCP abstraction only  |
+| Human approval  | Explicit action gates |
+| Auditability    | Structured tool calls |
 
 **AI will NEVER**:
+
 - Receive SSH access
 - Receive raw cloud/GitHub owner tokens
 - Execute shell commands directly
@@ -135,6 +141,7 @@ MCP servers are **control-plane services**, not customer-facing sites:
 ## Success Criteria
 
 When evaluating changes, ask:
+
 - ✅ Can AI explain system state accurately?
 - ✅ Can AI mutate state without approval? (Answer must be NO)
 - ✅ Do any new high-privilege credentials exist? (Answer must be NO)
@@ -152,6 +159,7 @@ When evaluating changes, ask:
 ### Document Change Workflow
 
 If proposing changes to this repository:
+
 1. Update [planning_canvas.md](../../planning_canvas.md) first
 2. Review architectural impact
 3. Update specific markdown files
