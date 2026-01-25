@@ -115,6 +115,8 @@ Violating these rules undermines the control-plane security model.
 
 ### Exception: Remote GitHub MCP
 
+**Remote MCP** refers to MCP servers hosted and managed by external providers (such as GitHub Copilot's MCP implementation), as opposed to **self-hosted MCP** servers that run on your own infrastructure.
+
 When using **remote GitHub MCP** (e.g., via GitHub Copilot or external providers), the MCP server itself is hosted externally and does not sit behind Traefik.
 
 In this scenario:
@@ -122,6 +124,9 @@ In this scenario:
 - Traefik may still be used to gate **approval workflows**, **downstream automation**, or **AI clients** that consume MCP-derived insights
 - The security boundary shifts to the provider's authentication model (OAuth2, personal access tokens)
 
-This exception applies **only** to externally-hosted MCP services where self-hosting is impractical or unnecessary.
+This exception applies **only** to externally-hosted MCP services where:
+- The MCP server is provided as a managed service by a trusted third party (e.g., GitHub, Microsoft)
+- Self-hosting would require duplicating functionality already available via the provider's API
+- The provider's security model is deemed acceptable for the use case
 
 **Self-hosted MCP services** (infrastructure, platform, or future Microsoft integrations) **must** remain behind Traefik as defined in the primary design rules above.
