@@ -7,9 +7,9 @@ These principles govern all design, documentation, and implementation decisions 
 ## Safety Model
 
 | Principle | Enforcement |
-| --------- | ----------- |
+| --- | --- |
 | Least privilege | Tool-level access only |
-| No shell access | MCP abstractions exclusively |
+| No shell access | MCP abstraction only |
 | Human approval | Explicit approval gates |
 | Auditability | Structured, inspectable tool calls |
 
@@ -43,7 +43,7 @@ Implicit behavior is treated as a defect.
 
 Key boundaries must always remain distinct:
 
-- Context (Spaces) vs capability (MCP)
+- Spaces (what the AI can see) vs MCP (what the AI can do)
 - Proposal vs execution
 - Control plane vs execution plane
 

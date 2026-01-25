@@ -1,10 +1,12 @@
 # GitHub Platform
 
+This document describes how GitHub fits into the AI control plane.
+
 ## Role in the Control Plane
 
 GitHub is the first concrete platform integrated into the AI control plane.
 
-It serves as the **source of truth for software delivery state**, not as an execution environment.
+It serves as the **source of truth for software delivery state**, not as an execution plane.
 
 Within this architecture, GitHub is treated as an **observation and reasoning surface**.
 
@@ -62,4 +64,4 @@ This ensures:
 - Structured, auditable access
 - No direct credential exposure to AI systems
 
-GitHub Spaces may be used to further scope **what repositories and projects** are visible to an AI agent.
+GitHub Spaces may be used to further scope what repositories and projects the AI can see.

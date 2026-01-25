@@ -7,7 +7,7 @@ This document defines how AI-proposed actions move from suggestion to execution.
 ## Safety Model
 
 | Principle | Enforcement |
-| --------- | ----------- |
+| --- | --- |
 | Least privilege | Tool-level access |
 | No shell access | MCP abstraction only |
 | Human approval | Explicit approval gates |
