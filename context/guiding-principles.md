@@ -1,26 +1,62 @@
 # Guiding Principles
 
+These principles govern all design, documentation, and implementation decisions in this repository.
+
+---
+
 ## Safety Model
 
-| Principle       | Enforcement           |
-| --------------- | --------------------- |
-| Least privilege | Tool-level access     |
-| No shell access | MCP abstraction only  |
-| Human approval  | Explicit action gates |
-| Auditability    | Structured tool calls |
+| Principle | Enforcement |
+| --------- | ----------- |
+| Least privilege | Tool-level access only |
+| No shell access | MCP abstractions exclusively |
+| Human approval | Explicit approval gates |
+| Auditability | Structured, inspectable tool calls |
 
-## Deployment Philosophy
+---
 
-### MCP Servers Are Control-Plane Services
+## Control Plane First
 
-They are:
+MCP servers are **control-plane services**, not execution engines.
 
-- Not customer-facing websites
-- Not "sites" under /opt/sites
-- Not directly accessible without authentication
+They:
 
-They are:
+- Describe and expose capability
+- Never perform privileged actions directly
+- Delegate execution to existing automation
 
-- First-class services behind Traefik
-- Isolated per function
-- Independently auditable
+---
+
+## Explicit Over Implicit
+
+All AI interactions must be:
+
+- Explicitly requested
+- Explicitly scoped
+- Explicitly logged
+
+Implicit behavior is treated as a defect.
+
+---
+
+## Separation of Concerns
+
+Key boundaries must always remain distinct:
+
+- Context (Spaces) vs capability (MCP)
+- Proposal vs execution
+- Control plane vs execution plane
+
+Collapsing these boundaries increases risk and undermines trust.
+
+---
+
+## Traefik as a Boundary
+
+All MCP services are exposed through Traefik to enforce:
+
+- Authentication
+- Network isolation
+- Consistent routing and policy
+
+This mirrors existing production-grade service patterns.

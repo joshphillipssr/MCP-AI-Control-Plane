@@ -1,37 +1,70 @@
 # Approval Flows
 
+This document defines how AI-proposed actions move from suggestion to execution.
+
+---
+
 ## Safety Model
 
-| Principle       | Enforcement           |
-| --------------- | --------------------- |
-| Least privilege | Tool-level access     |
-| No shell access | MCP abstraction only  |
-| Human approval  | Explicit action gates |
-| Auditability    | Structured tool calls |
+| Principle | Enforcement |
+| --------- | ----------- |
+| Least privilege | Tool-level access |
+| No shell access | MCP abstraction only |
+| Human approval | Explicit approval gates |
+| Auditability | Structured tool calls |
 
-## Phased Rollout Plan
+---
 
-### Phase 1 - Documentation & Design (current)
+## Standard Action Flow
 
-- Capture intent
-- Freeze architecture
-- Create canonical reference repo
+1. **Observe**
+   - AI reads state via MCP tools
 
-### Phase 2 - GitHub MCP (Read-Only)
+2. **Propose**
+   - AI explains an intended action
+   - AI provides structured inputs
 
-- Deploy GitHub MCP behind Traefik
-- Validate visibility and tooling
-- No write access
+3. **Approve**
+   - Human reviews the proposal
+   - Approval is explicit and contextual
 
-### Phase 3 - AI Client Integration
+4. **Act**
+   - Existing automation executes the action
+   - AI does not perform execution itself
 
-- Connect Copilot / Claude / local agents
-- Apply Spaces for context scoping
+---
 
-### Phase 4 - Infra MCP (Read-Only)
+## Phased Rollout Alignment
 
-- Surface status and logs safely
+### Phase 1 – Documentation & Design
 
-### Phase 5 - Approval-Based Actions
+- No execution
+- Architecture and intent only
 
+### Phase 2 – GitHub MCP (Read-Only)
+
+- Observation only
+- No proposals that mutate state
+
+### Phase 3 – AI Client Integration
+
+- Reasoning and explanation
+- Context scoping via Spaces
+
+### Phase 4 – Infra MCP (Read-Only)
+
+- Operational visibility
+- No execution
+
+### Phase 5 – Approval-Based Actions
+
+- Explicit approval gates
 - Controlled execution via existing scripts
+
+---
+
+## Design Rule
+
+> AI must never be both the proposer and the executor of a state change.
+
+This separation is non-negotiable.

@@ -1,26 +1,65 @@
 # Architecture Overview
 
+## Intent
+
+This architecture defines an **AI control plane**, not an execution platform.
+
+AI systems are treated as decision-support operators that interact with real systems through constrained, inspectable interfaces.
+
+---
+
 ## Why MCP Is Being Introduced
 
-MCP provides:
+MCP addresses systemic problems with current AI integrations:
 
-- Explicit tool boundaries for AI
-- Deterministic, inspectable tool calls
-- Model-agnostic integration (Copilot, Claude, local LLMs)
-- Capability-based access instead of token sprawl
+- Implicit tool use
+- Over-scoped credentials
+- Non-auditable side effects
+- Vendor-specific coupling
 
-MCP is the control plane interface, not the execution engine.
+By introducing MCP, all AI interactions become:
 
-## Core Concepts
+- Explicit
+- Deterministic
+- Inspectable
+- Model-agnostic
 
-### Model Context Protocol (MCP)
+MCP is the **control plane interface**, not the execution engine.
 
-- A standardized way to expose tools and resources to AI models
-- Tools are explicit, typed, and inspectable
-- AI must request actions instead of acting implicitly
+---
 
-### GitHub Spaces
+## Core Components
 
-- Context scoping mechanism
-- Defines what repositories, projects, and issues an AI is allowed to reason about
-- Does not grant execution authority
+### AI Agent
+
+Responsible for:
+
+- Reasoning over provided context
+- Selecting appropriate tools
+- Explaining decisions
+
+The agent never holds raw credentials.
+
+---
+
+### MCP Servers
+
+MCP servers expose narrowly scoped capabilities:
+
+- Read-only state
+- Structured proposals
+- Approval-gated actions
+
+Each MCP server represents a **capability domain**, not a platform.
+
+---
+
+### Execution Layer (Out of Scope)
+
+Actual execution is handled by:
+
+- Existing automation scripts
+- CI/CD pipelines
+- Human-approved workflows
+
+This separation ensures MCP remains a control plane, not a privileged runtime.

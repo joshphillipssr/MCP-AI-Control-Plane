@@ -316,6 +316,77 @@ When moving content from this canvas into the repo:
 
 ---
 
+## Deployment Repositories and Cross-References
+
+This repository defines the **control-plane specification** for MCP-based AI systems.
+
+Concrete, runnable deployments live in **separate deployment repositories**. This separation is intentional and required.
+
+---
+
+## Why Deployments Are Separate
+
+Deployment repositories:
+
+- Contain environment-specific configuration
+- Evolve rapidly as tooling and hosts change
+- Include operational details (Docker Compose, Traefik labels, env wiring)
+
+Keeping deployments separate prevents:
+
+- Pollution of architectural documentation with host-specific concerns
+- Risky coupling between conceptual changes and operational changes
+- Accidental leakage of secrets or assumptions into the spec
+
+This repository remains stable by design. Deployment repositories are allowed to iterate.
+
+---
+
+## Canonical Deployment Repositories
+
+The following deployment repositories implement this specification:
+
+- **GitHub MCP Deployment**
+  - Purpose: Deploy the GitHub MCP Server behind Traefik
+  - Scope: Docker Compose, Traefik routing, authentication middleware, runbooks
+  - Authority: Must conform to this specification
+
+Future deployment repositories may include:
+
+- Infrastructure MCP Deployment
+- Microsoft MCP Deployment
+
+---
+
+## Documentation Cross-Reference Rules
+
+To avoid duplication and drift:
+
+- This repository defines *what* must exist and *why*
+- Deployment repositories define *how* it is run on real systems
+
+Documentation in this repository may reference deployment repositories for:
+
+- Concrete examples
+- Reference configurations
+- Operational runbooks
+
+Deployment repositories must **not** redefine architecture, principles, or safety guarantees.
+
+---
+
+## Change Management Rule
+
+If a deployment requires behavior that is not described in this canvas:
+
+1. Update this canvas first
+2. Review the architectural impact
+3. Only then update the deployment repository
+
+This rule is mandatory.
+
+---
+
 ## This Document Is Canonical
 
 All future repos, scripts, and automation **must align with this plan**.

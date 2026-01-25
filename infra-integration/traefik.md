@@ -1,15 +1,114 @@
 # Traefik Integration
 
+This document defines how MCP services are integrated into the existing Traefik-based infrastructure.
+
+Traefik acts as the **single policy enforcement point** between AI clients and MCP services.
+
+---
+
+## Role of Traefik in the Control Plane
+
+Traefik is not merely a reverse proxy in this architecture.
+
+It is responsible for enforcing:
+
+- Network isolation
+- Authentication and trust boundaries
+- Consistent routing and exposure rules
+
+All MCP services rely on Traefik to prevent direct or implicit access.
+
+---
+
 ## MCP Servers Are Control-Plane Services
 
+MCP servers are treated differently from application sites.
+
+They are not:
+
+- customer-facing websites
+- deployed under `/opt/sites`
+- directly reachable on the network
+- exposed without authentication
+
 They are:
 
-- Not customer-facing websites
-- Not "sites" under /opt/sites
-- Not directly accessible without authentication
+- First-class internal services
+- Routed exclusively through Traefik
+- Independently auditable and revocable
 
-They are:
+---
 
-- First-class services behind Traefik
-- Isolated per function
-- Independently auditable
+## Routing Model
+
+Each MCP service is exposed via Traefik using a **dedicated routing rule**.
+
+Typical patterns include:
+
+- Dedicated subdomains (e.g. `github-mcp.example.com`)
+- Path-based routing where appropriate
+
+Routing rules are explicit and minimal.
+
+Wildcard or catch-all routing is explicitly discouraged.
+
+---
+
+## Authentication Enforcement
+
+All authentication is enforced at the Traefik layer.
+
+Traefik is responsible for:
+
+- Validating bearer tokens
+- Enforcing mTLS (when enabled)
+- Integrating with identity-aware middleware in later phases
+
+MCP services assume requests have already been authenticated.
+
+They do not implement complex authentication logic themselves.
+
+---
+
+## Network Isolation
+
+MCP services:
+
+- Do not expose host ports directly
+- Are attached only to internal Docker networks
+- Are reachable only via Traefik
+
+This prevents lateral access and reduces blast radius.
+
+---
+
+## Observability and Auditability
+
+Traefik provides a centralized point for:
+
+- Request logging
+- Access auditing
+- Error inspection
+
+This ensures all MCP access can be reviewed independently of the service implementation.
+
+---
+
+## Failure and Revocation Model
+
+Because Traefik is the enforcement boundary:
+
+- Access can be revoked without redeploying MCP services
+- Misbehaving clients can be blocked centrally
+- Policy changes do not require service code changes
+
+This supports rapid response without expanding MCP service complexity.
+
+---
+
+## Design Rules
+
+> No MCP service may be exposed outside of Traefik.
+> All authentication and routing policy must live at the Traefik layer.
+
+Violating these rules undermines the control-plane security model.
