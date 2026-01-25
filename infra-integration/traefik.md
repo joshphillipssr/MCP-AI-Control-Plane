@@ -112,3 +112,16 @@ This supports rapid response without expanding MCP service complexity.
 > All authentication and routing policy must live at the Traefik layer.
 
 Violating these rules undermines the control-plane security model.
+
+### Exception: Remote GitHub MCP
+
+When using **remote GitHub MCP** (e.g., via GitHub Copilot or external providers), the MCP server itself is hosted externally and does not sit behind Traefik.
+
+In this scenario:
+- The external MCP server is accessed directly by AI clients (managed by the provider)
+- Traefik may still be used to gate **approval workflows**, **downstream automation**, or **AI clients** that consume MCP-derived insights
+- The security boundary shifts to the provider's authentication model (OAuth2, personal access tokens)
+
+This exception applies **only** to externally-hosted MCP services where self-hosting is impractical or unnecessary.
+
+**Self-hosted MCP services** (infrastructure, platform, or future Microsoft integrations) **must** remain behind Traefik as defined in the primary design rules above.

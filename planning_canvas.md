@@ -199,7 +199,7 @@ mcp-ai-control-plane/
 ├── context/
 │   ├── vision.md
 │   ├── non-goals.md
-│   ├── principles.md
+│   ├── guiding-principles.md
 │   └── threat-model.md
 ├── architecture/
 │   ├── overview.md
