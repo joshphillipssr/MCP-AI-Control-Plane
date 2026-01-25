@@ -1,19 +1,80 @@
-# AI Control Plane - MCP Integration
+# MCP AI Control Plane
 
 ## Purpose
 
-This canvas captures the complete planning state for introducing Model Context Protocol (MCP) into the existing Traefik / VitePress / GitHub automation ecosystem.
+This repository defines the **control-plane specification** for integrating the Model Context Protocol (MCP) into real infrastructure and platform automation.
 
-Nothing in this document is implementation yet. This is the design freeze that all future repos, scripts, and deployments must align with.
+It captures architectural intent, safety guarantees, and operating principles **before implementation**.
+
+This repository is intentionally *not* a runnable system.
+
+---
 
 ## High-Level Goal
 
-Build an AI control plane where models can observe, reason, propose, and act - without ever becoming privileged administrators.
+Build an AI control plane where models can:
 
-AI must behave like a junior operator with guardrails, not a god-mode root user.
+- Observe system state
+- Reason over constrained context
+- Propose actions in structured, inspectable ways
+- Act **only** through explicit human approval and existing automation
 
-## Philosophy
+AI must behave like a **junior operator with guardrails**, not a privileged administrator.
 
-This model remains authoritative. MCP augments it - it does not replace it.
+---
 
-MCP is the control plane interface, not the execution engine.
+## What This Repository Is
+
+- A canonical specification for MCP-based AI control planes
+- A place to define *what* must exist and *why*
+- A stable reference for safety, trust, and architectural boundaries
+
+This repository changes deliberately and infrequently.
+
+---
+
+## What This Repository Is Not
+
+- It is not a deployment repository
+- It does not contain Docker Compose files or Traefik labels
+- It does not include host-specific configuration
+- It does not grant AI systems direct execution authority
+
+---
+
+## Deployment Repositories
+
+Concrete, runnable deployments live in **separate repositories**.
+
+These repositories implement this specification for real environments.
+
+### Canonical Deployments
+
+- **GitHub MCP Deployment**
+  - Repository: `joshphillipssr/GitHub-MCP-Deployment`
+  - Scope: Docker Compose, Traefik routing, authentication middleware, runbooks
+
+Future deployment repositories may include:
+
+- Infrastructure MCP Deployment
+- Microsoft MCP Deployment
+
+---
+
+## Governing Rule
+
+If a deployment requires behavior not described in this repository:
+
+1. Update the specification here first
+2. Review architectural and safety impact
+3. Only then update the deployment repository
+
+This rule is mandatory.
+
+---
+
+## Status
+
+This repository defines a **stable architectural foundation**.
+
+Implementation work happens downstream in deployment repositories

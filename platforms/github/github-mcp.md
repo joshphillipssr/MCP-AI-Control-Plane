@@ -44,6 +44,17 @@ The GitHub MCP Server will **not**:
 
 These constraints are enforced by design, not by convention or policy.
 
+## Deployment Repository
+
+Operational deployment for the GitHub MCP Server lives in a separate repository:
+
+- `joshphillipssr/GitHub-MCP-Deployment`
+
+This specification repository defines *what* must exist and *why*.
+The deployment repository defines *how* the service is run (Docker Compose, Traefik routing, authentication middleware, and runbooks).
+
+Any deployment change that requires behavior not described in this repository must be preceded by an update to the canonical design.
+
 ---
 
 ## Relationship to GitHub Spaces
@@ -83,4 +94,4 @@ Additional capabilities may be considered only if they:
 - Maintain explicit human approval flows
 - Do not collapse control-plane and execution responsibilities
 
-Any expansion must align with the core principles defined elsewhere in this repository
+Any expansion must align with the core principles defined elsewhere in this repository.
