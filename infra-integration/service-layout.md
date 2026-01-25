@@ -107,4 +107,4 @@ Additional MCP services (e.g. infrastructure, platform integrations) must:
 - Avoid shared state between services
 - Reuse Traefik for routing and policy enforcement
 
-No MCP service may bypass this layout
+No MCP service may bypass this layout.

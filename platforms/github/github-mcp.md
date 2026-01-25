@@ -1,10 +1,14 @@
 # GitHub MCP Server
 
+This document specifies the GitHub MCP Server within the AI control plane.
+
 ## Purpose
 
 The GitHub MCP Server exposes **explicit, read-only GitHub capabilities** to AI systems through the Model Context Protocol (MCP).
 
 Its role is to enable safe, inspectable reasoning about software delivery state — not to perform actions or mutations.
+
+Deployment implementation lives in `joshphillipssr/GitHub-MCP-Deployment`.
 
 ---
 
@@ -29,7 +33,7 @@ In the initial rollout, the GitHub MCP Server is strictly limited to:
 - Search
 - Metadata inspection
 
-No write, mutation, or side-effect–producing operations are permitted.
+No write, mutation, or side-effect-producing operations are permitted.
 
 ---
 
@@ -59,14 +63,11 @@ Any deployment change that requires behavior not described in this repository mu
 
 ## Relationship to GitHub Spaces
 
-GitHub Spaces define **what GitHub context is visible** to an AI agent.
+GitHub Spaces define what GitHub context the AI can see.
 
-The GitHub MCP Server defines **what GitHub actions the AI can request**.
+The GitHub MCP Server defines what GitHub actions the AI can do.
 
-Both mechanisms are required:
-
-- Spaces limit knowledge
-- MCP limits capability
+Both mechanisms are required.
 
 Neither mechanism replaces the other.
 

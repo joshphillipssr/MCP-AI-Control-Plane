@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository defines the **control-plane specification** for integrating the Model Context Protocol (MCP) into real infrastructure and platform automation.
+This repository defines the **AI control plane specification** for integrating the Model Context Protocol (MCP) into real infrastructure and platform automation.
 
 It captures architectural intent, safety guarantees, and operating principles **before implementation**.
 
@@ -77,4 +77,4 @@ This rule is mandatory.
 
 This repository defines a **stable architectural foundation**.
 
-Implementation work happens downstream in deployment repositories
+Implementation work happens downstream in deployment repositories.

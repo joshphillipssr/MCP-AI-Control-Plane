@@ -2,7 +2,7 @@
 
 ## Intent
 
-This architecture defines an **AI control plane**, not an execution platform.
+This architecture defines an **AI control plane**, not an execution plane.
 
 AI systems are treated as decision-support operators that interact with real systems through constrained, inspectable interfaces.
 
@@ -54,7 +54,7 @@ Each MCP server represents a **capability domain**, not a platform.
 
 ---
 
-### Execution Layer (Out of Scope)
+### Execution Plane (Out of Scope)
 
 Actual execution is handled by:
 

@@ -10,10 +10,12 @@ Understanding this separation is critical to designing safe, predictable AI syst
 
 ## The Core Distinction
 
-| Concept | Responsibility          |
-| ------  | --------------          |
-| Spaces  | What the AI can **see** |
-| MCP     | What the AI can **do**  |
+| Concept | Responsibility |
+| --- | --- |
+| Spaces | What the AI can **see** |
+| MCP | What the AI can **do** |
+
+Spaces = what the AI can see. MCP = what the AI can do.
 
 Spaces constrain **context**.
 MCP constrains **capability**.

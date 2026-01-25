@@ -39,4 +39,4 @@ These non-goals exist to prevent common and dangerous failure modes in AI-driven
 - Non-auditable or irreproducible actions
 - Loss of human accountability
 
-Any proposal that violates these constraints should be treated as a **design failure**, not an implementation gap
+Any proposal that violates these constraints should be treated as a **design failure**, not an implementation gap.
