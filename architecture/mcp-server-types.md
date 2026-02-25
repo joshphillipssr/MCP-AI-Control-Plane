@@ -28,7 +28,7 @@ It is explicitly scoped to GitHub concepts and metadata.
 - Inspect issues, pull requests, and workflows
 - Support reasoning about code changes and CI/CD state
 
-### Initial Capability Set (Phase 1)
+### Initial Capability Set (Phase 2)
 
 - Read‑only access
 - Search
@@ -41,6 +41,13 @@ It is explicitly scoped to GitHub concepts and metadata.
 - No permission changes
 
 This server is designed for **situational awareness**, not execution.
+
+### Deployment Model
+
+- **Remote GitHub MCP** is canonical (HTTP/SSE + OAuth2 or PAT)
+- **Remote-only toolsets** are available only via the hosted endpoint
+- **Local GitHub MCP (stdio)** is sandbox / fallback only
+- **Traefik does not proxy** the GitHub remote endpoint
 
 ---
 
@@ -62,6 +69,7 @@ The Infrastructure MCP server allows AI systems to **observe and reason about op
 - The server never executes scripts directly
 - All state‑changing actions require human approval
 - Execution is delegated to existing automation
+- Deployed **behind Traefik** as a self-hosted control-plane service
 
 This preserves a strict separation between **control plane** and **execution plane**.
 

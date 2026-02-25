@@ -42,17 +42,21 @@ This repository changes deliberately and infrequently.
 
 ---
 
-## Deployment Repositories
+## Deployments
 
 Concrete, runnable deployments live in **separate repositories**.
 
 These repositories implement this specification for real environments.
 
+Deployments must conform to the spec, and changes flow:
+
+planning_canvas.md → spec docs → deployments
+
 ### Canonical Deployments
 
 - **GitHub MCP Deployment**
   - Repository: `joshphillipssr/GitHub-MCP-Deployment`
-  - Scope: Docker Compose, Traefik routing, authentication middleware, runbooks
+  - Scope: host integration, authentication handling, runbooks
 
 Future deployment repositories may include:
 

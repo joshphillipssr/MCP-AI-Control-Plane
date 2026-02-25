@@ -54,6 +54,24 @@ Each MCP server represents a **capability domain**, not a platform.
 
 ---
 
+### GitHub MCP Deployment Posture
+
+Remote GitHub MCP is the **canonical** integration for this control plane:
+
+- Hosted at `https://api.githubcopilot.com/mcp/`
+- Accessed over **HTTP/SSE** with **OAuth2 or PAT** authentication
+- Unlocks **remote-only toolsets** provided by GitHub
+
+Local GitHub MCP (stdio) is a **sandbox / fallback** option only. If used, it
+requires a client-side transport bridge and does not replace the remote
+endpoint.
+
+Traefik does **not** proxy the GitHub remote MCP endpoint. Traefik is reserved
+for **self-hosted MCP services** (future infrastructure and platform servers)
+that live behind the existing reverse proxy.
+
+---
+
 ### Execution Plane (Out of Scope)
 
 Actual execution is handled by:

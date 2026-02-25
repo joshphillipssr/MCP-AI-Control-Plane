@@ -10,9 +10,10 @@
 
 ### Phase 2 - GitHub MCP (Read-Only)
 
-- Deploy GitHub MCP behind Traefik
-- Validate visibility and tooling
+- Use GitHub's **remote MCP endpoint** (HTTP/SSE + OAuth2/PAT)
+- Validate visibility and remote-only toolsets
 - No write access
+- Local GitHub MCP (stdio) is sandbox / fallback only
 
 ### Phase 3 - AI Client Integration
 
@@ -26,6 +27,16 @@
 ### Phase 5 - Approval-Based Actions
 
 - Controlled execution via existing scripts
+
+## Deployments
+
+Deployments live in separate repositories and must conform to this spec.
+
+- GitHub-MCP-Deployment
+
+Change flow is mandatory:
+
+canvas → spec docs → deployments
 
 ## Success Criteria
 

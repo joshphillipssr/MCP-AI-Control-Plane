@@ -4,6 +4,11 @@ This document defines how MCP services are physically and logically laid out on 
 
 The goal is to integrate MCP services into the existing Traefik-based infrastructure **without introducing special cases or privilege escalation paths**.
 
+This layout applies **only** to self-hosted MCP services. Remote GitHub MCP is
+hosted by GitHub and does not live on the control-plane host.
+
+Operational deployment patterns live in the **Traefik-Deployment** repository.
+
 ---
 
 ## Design Principles
@@ -22,13 +27,13 @@ MCP services live under a dedicated top-level directory:
 ```text
 /opt/
   mcp/
-    github/
-      docker-compose.yml
+    infra/
       env/
       logs/
 
-    infra/
-      (future)
+    platform/
+      env/
+      logs/
 ```
 
 This layout intentionally mirrors existing host structure while remaining distinct from:
@@ -65,7 +70,7 @@ This prevents cross-service coupling and simplifies auditing and cleanup.
 
 ## Docker Usage
 
-MCP services are expected to run as Docker containers:
+Self-hosted MCP services are expected to run as Docker containers:
 
 - Without access to the Docker socket
 - Without host filesystem write access outside their directory
@@ -77,7 +82,7 @@ Docker is used as a packaging and isolation mechanism, not as an orchestration l
 
 ## Relationship to Traefik
 
-All MCP services are exposed through Traefik:
+All self-hosted MCP services are exposed through Traefik:
 
 - Routed by hostname or path
 - Protected by authentication middleware

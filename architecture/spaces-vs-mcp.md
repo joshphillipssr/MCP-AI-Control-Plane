@@ -60,6 +60,15 @@ MCP:
 
 ---
 
+## Deployment Posture (GitHub MCP)
+
+- **Remote GitHub MCP** is canonical: HTTP/SSE transport with OAuth2 or PATs
+- **Local GitHub MCP (stdio)** is sandbox / fallback only
+- **Traefik does not proxy** the GitHub remote endpoint
+- **Self-hosted MCP servers** (future infra/platform) sit behind Traefik
+
+---
+
 ## Why Both Are Required
 
 Using only Spaces results in AI that can *think* but not *act*.

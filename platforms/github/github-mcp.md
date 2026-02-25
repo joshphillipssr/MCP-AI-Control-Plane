@@ -12,6 +12,28 @@ Deployment implementation lives in `joshphillipssr/GitHub-MCP-Deployment`.
 
 ---
 
+## Canonical Deployment (Remote)
+
+**Remote GitHub MCP** is the canonical integration for this control plane:
+
+- Hosted at `https://api.githubcopilot.com/mcp/`
+- Uses **HTTP/SSE** transport with **OAuth2 or PAT** authentication
+- Provides **remote-only toolsets** available only via the hosted endpoint
+
+Traefik does **not** proxy the GitHub remote MCP endpoint.
+
+---
+
+## Local GitHub MCP (Fallback Only)
+
+Local GitHub MCP runs over **stdio** and is intended for sandbox or constrained
+environments only. If used, it requires a client-side transport bridge and does
+not replace the remote endpoint.
+
+Self-hosted MCP services (future infra/platform servers) sit **behind Traefik**.
+
+---
+
 ## Scope of Responsibility
 
 The GitHub MCP Server is responsible for **observation and analysis**, including:
@@ -25,7 +47,7 @@ All access is mediated through structured MCP tools.
 
 ---
 
-## Initial Capability Set (Phase 1)
+## Initial Capability Set (Phase 2)
 
 In the initial rollout, the GitHub MCP Server is strictly limited to:
 
@@ -55,9 +77,20 @@ Operational deployment for the GitHub MCP Server lives in a separate repository:
 - `joshphillipssr/GitHub-MCP-Deployment`
 
 This specification repository defines *what* must exist and *why*.
-The deployment repository defines *how* the service is run (Docker Compose, Traefik routing, authentication middleware, and runbooks).
+The deployment repository defines *how* the remote GitHub MCP integration is
+operationalized (host integration, authentication handling, and runbooks).
 
 Any deployment change that requires behavior not described in this repository must be preceded by an update to the canonical design.
+
+---
+
+## Upstream References
+
+Use upstream GitHub MCP documentation for host integration and toolsets:
+
+- Host integration overview: https://github.com/github/github-mcp-server/blob/main/docs/host-integration.md
+- Codex installation guide: https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-codex.md
+- Additional tools in Remote GitHub MCP Server: https://github.com/github/github-mcp-server#additional-tools-in-remote-github-mcp-server
 
 ---
 

@@ -65,3 +65,29 @@ This ensures:
 - No direct credential exposure to AI systems
 
 GitHub Spaces may be used to further scope what repositories and projects the AI can see.
+
+---
+
+## Remote vs Local GitHub MCP
+
+**Remote GitHub MCP** is the canonical integration for this control plane:
+
+- Hosted at `https://api.githubcopilot.com/mcp/`
+- Uses **HTTP/SSE** with **OAuth2 or PAT** authentication
+- Provides **remote-only toolsets** available only via the hosted endpoint
+
+**Local GitHub MCP (stdio)** is sandbox / fallback only. If used, it requires a
+client-side transport bridge and does not replace the remote endpoint.
+
+Traefik does **not** proxy the GitHub remote MCP endpoint. Traefik is reserved
+for **self-hosted MCP services** (future infra/platform servers).
+
+---
+
+## Upstream References
+
+Use upstream GitHub MCP documentation for host integration and toolsets:
+
+- Host integration overview: https://github.com/github/github-mcp-server/blob/main/docs/host-integration.md
+- Codex installation guide: https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-codex.md
+- Additional tools in Remote GitHub MCP Server: https://github.com/github/github-mcp-server#additional-tools-in-remote-github-mcp-server

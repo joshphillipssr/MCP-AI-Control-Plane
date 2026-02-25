@@ -15,6 +15,15 @@ This document defines how AI-proposed actions move from suggestion to execution.
 
 ---
 
+## Hosting Notes (GitHub MCP)
+
+- **Remote GitHub MCP** is canonical (HTTP/SSE + OAuth2 or PAT)
+- **Local GitHub MCP (stdio)** is sandbox / fallback only
+- **Traefik does not proxy** the GitHub remote endpoint
+- **Self-hosted MCP servers** (future infra/platform) sit behind Traefik
+
+---
+
 ## Standard Action Flow
 
 1. **Observe**
@@ -43,7 +52,7 @@ This document defines how AI-proposed actions move from suggestion to execution.
 
 ### Phase 2 – GitHub MCP (Read-Only)
 
-- Observation only
+- Observation only via **remote GitHub MCP**
 - No proposals that mutate state
 
 ### Phase 3 – AI Client Integration

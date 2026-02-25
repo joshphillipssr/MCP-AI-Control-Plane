@@ -4,6 +4,8 @@ This document defines how access to MCP services is authenticated and trusted.
 
 The goal is to enable AI systems to interact with real infrastructure **without introducing implicit trust or over-privileged identities**.
 
+Operational authentication middleware configuration lives in the **Traefik-Deployment** repository. This document stays at the specification level.
+
 ---
 
 ## Core Principles
@@ -15,7 +17,25 @@ The goal is to enable AI systems to interact with real infrastructure **without 
 
 ---
 
-## Phase 1: Static Bearer Token (Initial)
+## Remote GitHub MCP (Provider-Hosted)
+
+Remote GitHub MCP is hosted by GitHub and uses the provider's authentication
+model:
+
+- **HTTP/SSE** transport
+- **OAuth2** or **PAT** authentication
+- Toolset scoping enforced by the hosted MCP service
+
+Traefik is **not** in the request path for the GitHub remote endpoint.
+
+---
+
+## Self-Hosted MCP Services (Traefik-Enforced)
+
+The phased authentication model below applies to self-hosted MCP services
+fronted by Traefik.
+
+### Phase 1: Static Bearer Token (Initial)
 
 In the initial phase, MCP services are protected using a static bearer token.
 
@@ -43,7 +63,7 @@ This model is intentionally temporary.
 
 ---
 
-## Phase 2: Mutual TLS (mTLS)
+### Phase 2: Mutual TLS (mTLS)
 
 mTLS introduces strong, cryptographic identity between clients and MCP services.
 
@@ -67,7 +87,7 @@ mTLS introduces strong, cryptographic identity between clients and MCP services.
 
 ---
 
-## Phase 3: OIDC / Identity-Based Access
+### Phase 3: OIDC / Identity-Based Access
 
 OIDC-based authentication enables identity-aware access to MCP services.
 
@@ -85,7 +105,7 @@ OIDC-based authentication enables identity-aware access to MCP services.
 
 ---
 
-## Per-Agent Identity (Future Direction)
+### Per-Agent Identity (Future Direction)
 
 Longer-term, MCP access should support **distinct identities per AI agent**.
 
@@ -99,7 +119,8 @@ This enables:
 
 ## Trust Boundary Enforcement
 
-All authentication mechanisms are enforced at the **Traefik boundary**.
+All authentication mechanisms for **self-hosted MCP services** are enforced at
+the **Traefik boundary**.
 
 MCP services themselves:
 

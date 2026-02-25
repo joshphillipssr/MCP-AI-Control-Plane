@@ -2,7 +2,11 @@
 
 This document defines how MCP services are integrated into the existing Traefik-based infrastructure.
 
-Traefik acts as the **single policy enforcement point** between AI clients and MCP services.
+Traefik acts as the **single policy enforcement point** between AI clients and
+**self-hosted MCP services**.
+
+Operational Traefik configuration lives in the **Traefik-Deployment** repository.
+This document stays at the specification level.
 
 ---
 
@@ -16,13 +20,13 @@ It is responsible for enforcing:
 - Authentication and trust boundaries
 - Consistent routing and exposure rules
 
-All MCP services rely on Traefik to prevent direct or implicit access.
+All **self-hosted** MCP services rely on Traefik to prevent direct or implicit access.
 
 ---
 
 ## MCP Servers Are Control-Plane Services
 
-MCP servers are treated differently from application sites.
+MCP servers are treated differently from application sites when they are **self-hosted**.
 
 They are not:
 
@@ -45,7 +49,7 @@ Each MCP service is exposed via Traefik using a **dedicated routing rule**.
 
 Typical patterns include:
 
-- Dedicated subdomains (e.g. `github-mcp.example.com`)
+- Dedicated subdomains (e.g. `infra-mcp.example.com`)
 - Path-based routing where appropriate
 
 Routing rules are explicit and minimal.
@@ -56,7 +60,7 @@ Wildcard or catch-all routing is explicitly discouraged.
 
 ## Authentication Enforcement
 
-All authentication is enforced at the Traefik layer.
+All authentication for **self-hosted MCP services** is enforced at the Traefik layer.
 
 Traefik is responsible for:
 
@@ -72,7 +76,7 @@ They do not implement complex authentication logic themselves.
 
 ## Network Isolation
 
-MCP services:
+Self-hosted MCP services:
 
 - Do not expose host ports directly
 - Are attached only to internal Docker networks
@@ -84,7 +88,7 @@ This prevents lateral access and reduces blast radius.
 
 ## Observability and Auditability
 
-Traefik provides a centralized point for:
+Traefik provides a centralized point for **self-hosted MCP services**:
 
 - Request logging
 - Access auditing
@@ -108,7 +112,7 @@ This supports rapid response without expanding MCP service complexity.
 
 ## Design Rules
 
-> No MCP service may be exposed outside of Traefik.
+> No self-hosted MCP service may be exposed outside of Traefik.
 > All authentication and routing policy must live at the Traefik layer.
 
 Violating these rules undermines the control-plane security model.
@@ -117,7 +121,7 @@ Violating these rules undermines the control-plane security model.
 
 **Remote MCP** refers to MCP servers hosted and managed by external providers (such as GitHub Copilot's MCP implementation), as opposed to **self-hosted MCP** servers that run on your own infrastructure.
 
-When using **remote GitHub MCP** (e.g., via GitHub Copilot or external providers), the MCP server itself is hosted externally and does not sit behind Traefik.
+When using **remote GitHub MCP** (the canonical GitHub integration for this control plane), the MCP server itself is hosted externally and does not sit behind Traefik. Access uses **HTTP/SSE** with **OAuth2 or PAT** authentication.
 
 In this scenario:
 - The external MCP server is accessed directly by AI clients (managed by the provider)
